@@ -27,6 +27,18 @@
 
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+  {%- liquid
+    assign has_custom_size_picker = false
+    for block in section.blocks
+      if block.type == 'custom_size_picker'
+        assign has_custom_size_picker = true
+      endif
+    endfor
+  -%}
+  {%- if has_custom_size_picker -%}
+    {{ 'component-custom-size-picker.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'custom-size-picker.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
   {% if section.settings.image_zoom == 'hover' %}
     <script id="EnableZoomOnHover-main" src="{{ 'magnify.js' | asset_url }}" defer="defer"></script>
   {% endif %}
@@ -308,7 +320,20 @@
               %}
 
             {%- when 'variant_picker' -%}
-              {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
+              {%- liquid
+                assign variant_update_url = true
+                if block.settings.update_browser_url == false
+                  assign variant_update_url = false
+                endif
+              -%}
+              {% render 'product-variant-picker',
+                product: product,
+                block: block,
+                product_form_id: product_form_id,
+                update_url: variant_update_url
+              %}
+            {%- when 'custom_size_picker' -%}
+              {% render 'product-custom-size-picker', product: product, block: block, section: section %}
             {%- when 'buy_buttons' -%}
               {%- render 'buy-buttons', block: block, product: product, product_form_id: product_form_id, section_id: section.id, show_pickup_availability: true -%}
             {%- when 'rating' -%}
@@ -715,6 +740,71 @@
           ],
           "default": "button",
           "label": "t:sections.main-product.blocks.variant_picker.settings.picker_type.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "update_browser_url",
+          "default": true,
+          "label": "t:sections.main-product.blocks.variant_picker.settings.update_browser_url.label",
+          "info": "t:sections.main-product.blocks.variant_picker.settings.update_browser_url.info"
+        }
+      ]
+    },
+    {
+      "type": "custom_size_picker",
+      "name": "t:sections.main-product.blocks.custom_size_picker.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "t:sections.main-product.blocks.custom_size_picker.settings.heading.label"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.custom_size_picker.settings.positions.info"
+        },
+        {
+          "type": "range",
+          "id": "option_position_1",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 1,
+          "label": "t:sections.main-product.blocks.custom_size_picker.settings.option_position_1.label"
+        },
+        {
+          "type": "range",
+          "id": "option_position_2",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 2,
+          "label": "t:sections.main-product.blocks.custom_size_picker.settings.option_position_2.label"
+        },
+        {
+          "type": "range",
+          "id": "option_position_3",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 3,
+          "label": "t:sections.main-product.blocks.custom_size_picker.settings.option_position_3.label"
+        },
+        {
+          "type": "text",
+          "id": "label_1",
+          "label": "t:sections.main-product.blocks.custom_size_picker.settings.label_1.label"
+        },
+        {
+          "type": "text",
+          "id": "label_2",
+          "label": "t:sections.main-product.blocks.custom_size_picker.settings.label_2.label"
+        },
+        {
+          "type": "text",
+          "id": "label_3",
+          "label": "t:sections.main-product.blocks.custom_size_picker.settings.label_3.label"
         }
       ]
     },

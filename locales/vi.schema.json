@@ -1608,6 +1608,39 @@
               "options__2": {
                 "label": "Góc bo tròn"
               }
+            },
+            "update_browser_url": {
+              "label": "Cập nhật URL trình duyệt khi đổi mẫu",
+              "info": "Tắt để giữ URL sản phẩm không có ?variant= (giống luồng chọn kích thước tùy chỉnh). Nên tắt khi dùng khối Kích thước tùy chỉnh (thanh trượt)."
+            }
+          }
+        },
+        "custom_size_picker": {
+          "name": "Kích thước tùy chỉnh (thanh trượt)",
+          "settings": {
+            "heading": {
+              "label": "Tiêu đề"
+            },
+            "positions": {
+              "info": "Vị trí tùy chọn khớp thứ tự tùy chọn Shopify (1 = tùy chọn đầu tiên). Ba vị trí phải khác nhau và tồn tại trên sản phẩm. Giao diện chọn gốc cho các tùy chọn đó sẽ bị ẩn và thay bằng thanh trượt."
+            },
+            "option_position_1": {
+              "label": "Thanh 1 — tùy chọn sản phẩm số"
+            },
+            "option_position_2": {
+              "label": "Thanh 2 — tùy chọn sản phẩm số"
+            },
+            "option_position_3": {
+              "label": "Thanh 3 — tùy chọn sản phẩm số"
+            },
+            "label_1": {
+              "label": "Nhãn thanh 1 (tùy chọn)"
+            },
+            "label_2": {
+              "label": "Nhãn thanh 2 (tùy chọn)"
+            },
+            "label_3": {
+              "label": "Nhãn thanh 3 (tùy chọn)"
             }
           }
         },

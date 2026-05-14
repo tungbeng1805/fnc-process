@@ -1,0 +1,39 @@
+.custom-size-picker {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.custom-size-picker__heading {
+  margin-bottom: 1rem;
+}
+
+.custom-size-picker__field.admin__field {
+  margin-bottom: 1.25rem;
+}
+
+.custom-size-picker__field .label.admin__field-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.custom-size-picker__field .admin__field-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.custom-size-picker__range {
+  flex: 1 1 12rem;
+  min-width: 8rem;
+}
+
+.custom-size-picker__value {
+  min-width: 4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.custom-size-picker--hide-native {
+  display: none !important;
+}

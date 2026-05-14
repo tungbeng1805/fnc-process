@@ -1,0 +1,123 @@
+{% comment %}
+  Custom size sliders (Magento-style admin__field-label). Three product options map to
+  range inputs; variant id and price update via section fetch. Hide duplicate native
+  controls for those options.
+
+  @param product {Object}
+  @param block {Object}
+  @param section {Object}
+{% endcomment %}
+
+{%- liquid
+  assign p1 = block.settings.option_position_1 | default: 1
+  assign p2 = block.settings.option_position_2 | default: 2
+  assign p3 = block.settings.option_position_3 | default: 3
+  assign i1 = p1 | minus: 1
+  assign i2 = p2 | minus: 1
+  assign i3 = p3 | minus: 1
+
+  assign invalid = false
+  if product.has_only_default_variant
+    assign invalid = true
+  endif
+  if p1 == p2 or p2 == p3 or p1 == p3
+    assign invalid = true
+  endif
+  if p1 < 1 or p2 < 1 or p3 < 1
+    assign invalid = true
+  endif
+  if p1 > product.options.size or p2 > product.options.size or p3 > product.options.size
+    assign invalid = true
+  endif
+-%}
+
+{%- unless invalid -%}
+  {%- assign opt1 = '' -%}
+  {%- assign opt2 = '' -%}
+  {%- assign opt3 = '' -%}
+  {%- for option in product.options_with_values -%}
+    {%- if forloop.index0 == i1 -%}
+      {%- assign opt1 = option.name -%}
+    {%- endif -%}
+    {%- if forloop.index0 == i2 -%}
+      {%- assign opt2 = option.name -%}
+    {%- endif -%}
+    {%- if forloop.index0 == i3 -%}
+      {%- assign opt3 = option.name -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign l1 = block.settings.label_1 | default: opt1 -%}
+  {%- assign l2 = block.settings.label_2 | default: opt2 -%}
+  {%- assign l3 = block.settings.label_3 | default: opt3 -%}
+
+  <custom-size-picker
+    class="custom-size-picker"
+    data-section-id="{{ section.id }}"
+    data-url="{{ product.url }}"
+    data-option-indices="[{{ i1 }},{{ i2 }},{{ i3 }}]"
+    {{ block.shopify_attributes }}
+  >
+    {%- if block.settings.heading != blank -%}
+      <p class="custom-size-picker__heading subtitle">{{ block.settings.heading }}</p>
+    {%- endif -%}
+
+    {%- assign field_id_0 = 'custom-size-' | append: section.id | append: '-' | append: block.id | append: '-0' -%}
+    {%- assign field_id_1 = 'custom-size-' | append: section.id | append: '-' | append: block.id | append: '-1' -%}
+    {%- assign field_id_2 = 'custom-size-' | append: section.id | append: '-' | append: block.id | append: '-2' -%}
+
+    <div class="admin__field field custom-size-picker__field">
+      <label class="label admin__field-label" for="{{ field_id_0 }}">{{ l1 }}</label>
+      <div class="admin__field-control">
+        <input
+          id="{{ field_id_0 }}"
+          class="custom-size-picker__range"
+          type="range"
+          min="0"
+          max="1"
+          step="1"
+          value="0"
+          data-slot="0"
+        >
+        <span class="custom-size-picker__value" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="admin__field field custom-size-picker__field">
+      <label class="label admin__field-label" for="{{ field_id_1 }}">{{ l2 }}</label>
+      <div class="admin__field-control">
+        <input
+          id="{{ field_id_1 }}"
+          class="custom-size-picker__range"
+          type="range"
+          min="0"
+          max="1"
+          step="1"
+          value="0"
+          data-slot="1"
+        >
+        <span class="custom-size-picker__value" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="admin__field field custom-size-picker__field">
+      <label class="label admin__field-label" for="{{ field_id_2 }}">{{ l3 }}</label>
+      <div class="admin__field-control">
+        <input
+          id="{{ field_id_2 }}"
+          class="custom-size-picker__range"
+          type="range"
+          min="0"
+          max="1"
+          step="1"
+          value="0"
+          data-slot="2"
+        >
+        <span class="custom-size-picker__value" aria-live="polite"></span>
+      </div>
+    </div>
+  </custom-size-picker>
+{%- else -%}
+  {%- if request.design_mode -%}
+    <p class="caption">
+      Custom size block: option positions must be unique and between 1 and the number of product options. The product must have variants.
+    </p>
+  {%- endif -%}
+{%- endunless -%}

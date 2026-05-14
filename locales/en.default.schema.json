@@ -1946,6 +1946,39 @@
               "options__2": {
                 "label": "Pills"
               }
+            },
+            "update_browser_url": {
+              "label": "Update browser URL when the variant changes",
+              "info": "Turn off to keep the product URL without ?variant= (similar to custom size flows). Recommended off when using the Custom size (sliders) block."
+            }
+          }
+        },
+        "custom_size_picker": {
+          "name": "Custom size (sliders)",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "positions": {
+              "info": "Option positions match Shopify product options in order (1 = first option). The three positions must be different and must exist on this product. Native controls for those options are hidden and replaced by sliders."
+            },
+            "option_position_1": {
+              "label": "Slider 1 — product option #"
+            },
+            "option_position_2": {
+              "label": "Slider 2 — product option #"
+            },
+            "option_position_3": {
+              "label": "Slider 3 — product option #"
+            },
+            "label_1": {
+              "label": "Slider 1 label (optional)"
+            },
+            "label_2": {
+              "label": "Slider 2 label (optional)"
+            },
+            "label_3": {
+              "label": "Slider 3 label (optional)"
             }
           }
         },
